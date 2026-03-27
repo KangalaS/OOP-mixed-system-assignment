@@ -1,0 +1,533 @@
+package assignment;
+
+	
+	import java.util.ArrayList;
+	import java.util.Scanner;
+	
+	public class Allquestions {
+
+	    public static void main(String[] args) {
+	        Scanner scanner = new Scanner(System.in);
+	        int choice;
+
+	        do {
+	            System.out.println("\n=====> MAINMENU <=====");
+	            System.out.println("1. Student Grades");
+	            System.out.println("2. Bank Account");
+	            System.out.println("3. Employee Salary");
+	            System.out.println("4. Library System");
+	            System.out.println("5. Shopping Cart");
+	            System.out.println("0. Exit");
+	            System.out.print("How may we help you?: ");
+	            choice = scanner.nextInt();
+
+	            switch (choice) {
+	                case 1: StudentSystem.run(); break;
+	                case 2: BankSystem.run(); break;
+	                case 3: EmployeeSystem.run(); break;
+	                case 4: LibrarySystem.run(); break;
+	                case 5: ShoppingCartSystem.run(); break;
+	                case 0: System.out.println("Come again..."); break;
+	                default: System.out.println("Try again...");
+	            }
+	        } while (choice != 0);
+
+	        scanner.close();
+	    }
+	}
+
+	// ================== STUDENT GRADES QUESTION ==================
+	// ======================= STUDENT CLASS ==================
+	class Student {
+	    private String name;
+	    private int[] marks;
+
+	    public Student(String name, int mark1, int mark2, int mark3) {
+	        this.name = name;
+	        this.marks = new int[]{mark1, mark2, mark3};
+	    }
+
+	    public double calculateAverage() {
+	        int sum = 0;
+	        for (int mark : marks) {
+	            sum += mark;
+	        }
+	        return sum / 3.0;
+	    }
+
+	    public char assignGrade() {
+	        double avg = calculateAverage();
+	        if (avg >= 80) return 'A';
+	        else if (avg >= 70) return 'B';
+	        else if (avg >= 60) return 'C';
+	        else if (avg >= 50) return 'D';
+	        else return 'F';
+	    }
+
+	    public void displayInfo() {
+	        System.out.println("\n=====> STUDENT DETAILS <=====");
+	        System.out.println("Name: " + name);
+	        System.out.println("Average Score: " + calculateAverage());
+	        System.out.println("Grade: " + assignGrade());
+	    }
+	}
+
+	// ================== STUDENT SYSTEM ==================
+	class StudentSystem {
+	    public static void run() {
+	        Scanner scanner = new Scanner(System.in);
+
+	        System.out.print("Enter student name: ");
+	        String name = scanner.nextLine();
+
+	        System.out.print("Enter 3 subject marks: ");
+	        int mark1 = scanner.nextInt();
+	        int mark2 = scanner.nextInt();
+	        int mark3 = scanner.nextInt();
+
+	        Student student = new Student(name, mark1, mark2, mark3);
+	        student.displayInfo();
+	    }
+	}
+	// ================== BANK ACCOUNT QUESTION==================
+
+	// ==================== BANK ACCOUNT CLASS ==================
+	class BankAccount {
+	    private int accountNumber;
+	    private String accountHolder;
+	    private double balance;
+
+	    public BankAccount(int accountNumber, String accountHolder, double balance) {
+	        this.accountNumber = accountNumber;
+	        this.accountHolder = accountHolder;
+	        this.balance = balance;
+	    }
+
+	    public void deposit(double amount) {
+	        if (amount > 0) {
+	            balance += amount;
+	            System.out.println("Deposited K" + amount + ". New Balance: K" + balance);
+	        } else {
+	            System.out.println("Invalid deposit amount.");
+	        }
+	    }
+
+	    public void withdraw(double amount) {
+	        if (amount > 0 && amount <= balance) {
+	            balance -= amount;
+	            System.out.println("Withdrew K" + amount + ". New Balance: K" + balance);
+	        } else {
+	            System.out.println("Insufficient funds or invalid amount.");
+	        }
+	    }
+
+	    public void displayAccountInfo() {
+	        System.out.println("\n===== ACCOUNT DETAILS =====");
+	        System.out.println("Account Number: " + accountNumber);
+	        System.out.println("Account Holder: " + accountHolder);
+	        System.out.println("Current Balance: K" + balance);
+	    }
+	}
+
+	// ================== BANK SYSTEM ==================
+	class BankSystem {
+	    public static void run() {
+	        Scanner scanner = new Scanner(System.in);
+
+	        // Creating multiple accounts
+	        BankAccount acc1 = new BankAccount(101, "Selina", 500);
+	        BankAccount acc2 = new BankAccount(102, "Bob", 1000);
+	        BankAccount acc3 = new BankAccount(103, "Felisha", 900);
+	        BankAccount acc4 = new BankAccount(104, "Ken", 1000);
+
+	        int choice;
+	        do {
+	            System.out.println("\n=====> WELCOME TO K-MONEY =====");
+	            System.out.println("1. View Account Details");
+	            System.out.println("2. Deposit Money");
+	            System.out.println("3. Withdraw Money");
+	            System.out.println("0. Go Back to Main Menu");
+	            System.out.print("Enter choice: ");
+	            choice = scanner.nextInt();
+
+	            switch (choice) {
+	                case 1:
+	                    acc1.displayAccountInfo();
+	                    acc2.displayAccountInfo();
+	                    acc3.displayAccountInfo();
+	                    acc4.displayAccountInfo();
+	                    break;
+	                case 2:
+	                    depositMoney(acc1, acc2, acc3, acc4, scanner);
+	                    break;
+	                case 3:
+	                    withdrawMoney(acc1, acc2, acc3, acc4, scanner);
+	                    break;
+	                case 0:
+	                    System.out.println("Thank you and come again, returning to main menu...");
+	                    break;
+	                default:
+	                    System.out.println("Try again.");
+	            }
+	        } while (choice != 0);
+	    }
+
+	    private static void depositMoney(BankAccount acc1, BankAccount acc2, BankAccount acc3, BankAccount acc4, Scanner scanner) {
+	        System.out.print("Enter account number (101, 102, 103 or 104): ");
+	        int accNum = scanner.nextInt();
+	        System.out.print("Enter deposit amount: ");
+	        double amount = scanner.nextDouble();
+
+	        if (accNum == 101) {
+	            acc1.deposit(amount);
+	        } else if (accNum == 102) {
+	            acc2.deposit(amount);
+	        } else if (accNum == 103) {
+	        	acc3.deposit(amount);
+	        } else if (accNum == 104) {
+	        	acc4.deposit(amount);
+	        } else {
+	            System.out.println("Invalid account number.");
+	        }
+	    }
+
+	    private static void withdrawMoney(BankAccount acc1, BankAccount acc2, BankAccount acc3, BankAccount acc4, Scanner scanner) {
+	        System.out.print("Enter account number (101, 102, 103 or 104): ");
+	        int accNum = scanner.nextInt();
+	        System.out.print("Enter withdrawal amount: ");
+	        double amount = scanner.nextDouble();
+
+	        if (accNum == 101) {
+	            acc1.withdraw(amount);
+	        } else if (accNum == 102) {
+	            acc2.withdraw(amount);
+	        } else if (accNum == 103) {
+	        	acc3.withdraw(amount);
+	        } else if (accNum == 104) {
+	        	acc4.withdraw(amount);
+	        } else {
+	            System.out.println("Invalid account number.");
+	        }
+	    }
+	}
+
+	// ================== EMPLOYEE SALARY QUESTION==================
+	// ======================= EMPLOYEE CLASS ==================
+	class Employee {
+	    private String name;
+	    private double basicSalary;
+	    private String jobTitle;
+
+	    public Employee(String name, double basicSalary, String jobTitle) {
+	        this.name = name;
+	        this.basicSalary = basicSalary;
+	        this.jobTitle = jobTitle;
+	    }
+
+	    public double calculateSalary() {
+	        double bonus;
+	        switch (jobTitle.toLowerCase()) {
+	            case "manager": bonus = 0.30; break;
+	            case "developer": bonus = 0.20; break;
+	            case "intern": bonus = 0.10; break;
+	            default: bonus = 0.0;
+	        }
+	        return basicSalary + (basicSalary * bonus);
+	    }
+
+	    public void displayInfo() {
+	        System.out.println("\n===== EMPLOYEE DETAILS =====");
+	        System.out.println("Name: " + name);
+	        System.out.println("Job Title: " + jobTitle);
+	        System.out.println("Basic Salary: $" + basicSalary);
+	        System.out.println("Total Salary (with bonus): $" + calculateSalary());
+	    }
+	}
+
+	// ================== EMPLOYEE SALARY SYSTEM ==================
+	class EmployeeSystem {
+	    public static void run() {
+	        Scanner scanner = new Scanner(System.in);
+
+	        System.out.print("Enter employee name: ");
+	        String name = scanner.nextLine();
+
+	        System.out.print("Enter basic salary: ");
+	        double salary = scanner.nextDouble();
+	        scanner.nextLine(); // Consume newline
+
+	        System.out.print("Enter job title (Manager/Developer/Intern): ");
+	        String jobTitle = scanner.nextLine();
+
+	        Employee employee = new Employee(name, salary, jobTitle);
+	        employee.displayInfo();
+	    }
+	}
+	// ================== LIBRARY SYSTEM ==================
+	class Book {
+	    private String title;
+	    private String author;
+	    private String ISBN;
+	    private boolean isAvailable;
+
+	    public Book(String title, String author, String ISBN) {
+	        this.title = title;
+	        this.author = author;
+	        this.ISBN = ISBN;
+	        this.isAvailable = true; // Book starts as available
+	    }
+
+	    public String getTitle() {
+	        return title;
+	    }
+
+	    public boolean isAvailable() {
+	        return isAvailable;
+	    }
+
+	    public void borrowBook() {
+	        if (isAvailable) {
+	            isAvailable = false;
+	            System.out.println("You borrowed: " + title);
+	        } else {
+	            System.out.println("Sorry, " + title + " is not available.");
+	        }
+	    }
+
+	    public void returnBook() {
+	        isAvailable = true;
+	        System.out.println("You returned: " + title);
+	    }
+
+	    public void displayDetails() {
+	        System.out.println("Title: " + title + ", Author: " + author + ", ISBN: " + ISBN + ", Available: " + (isAvailable ? "Yes" : "No"));
+	    }
+	}
+
+	class LibrarySystem {
+	    private static ArrayList<Book> books = new ArrayList<>();
+	    private static Scanner scanner = new Scanner(System.in);
+
+	    public static void run() {
+	        // Adding sample books
+	        books.add(new Book("Fourth Wing", "Rebecca Yarros", "126543"));
+	        books.add(new Book("Outsider", "Stephen King", "67890"));
+	        books.add(new Book("Percy Jackson and the lightning thief", "Rick Riorden", "11223"));
+	        books.add(new Book("Pet Semetary", "Stephen King", "12345"));
+	        books.add(new Book("Python Essentials", "Jane Smith", "671270"));
+	        books.add(new Book("C++ for Beginners", "Mark Lee", "11983"));
+
+	        int choice;
+	        do {
+	            System.out.println("\n===== WELCOME READER =====");
+	            System.out.println("1. View Books");
+	            System.out.println("2. Borrow a Book");
+	            System.out.println("3. Return a Book");
+	            System.out.println("0. Go Back to Main Menu");
+	            System.out.print("Enter choice: ");
+	            choice = scanner.nextInt();
+
+	            switch (choice) {
+	                case 1: viewBooks(); break;
+	                case 2: borrowBook(); break;
+	                case 3: returnBook(); break;
+	                case 0: System.out.println("Returning to Main Menu..."); break;
+	                default: System.out.println("Invalid choice! Try again.");
+	            }
+	        } while (choice != 0);
+	    }
+
+	    private static void viewBooks() {
+	        System.out.println("\n===== Available Books =====");
+	        for (Book book : books) {
+	            book.displayDetails();
+	        }
+	    }
+
+	    private static void borrowBook() {
+	        System.out.print("Enter book title to borrow: ");
+	        scanner.nextLine(); // Consume newline
+	        String title = scanner.nextLine();
+
+	        for (Book book : books) {
+	            if (book.getTitle().equalsIgnoreCase(title)) {
+	                book.borrowBook();
+	                return;
+	            }
+	        }
+	        System.out.println("Book not found.");
+	    }
+
+	    private static void returnBook() {
+	        System.out.print("Enter book title to return: ");
+	        scanner.nextLine(); // Consume newline
+	        String title = scanner.nextLine();
+
+	        for (Book book : books) {
+	            if (book.getTitle().equalsIgnoreCase(title)) {
+	                book.returnBook();
+	                return;
+	            }
+	        }
+	        System.out.println("Book not found.");
+	    }
+	}
+
+	// ================== SHOPPING CART QUESTION==================
+
+	// ================== PRODUCT CLASS ==================
+	class Product {
+	    private String name;
+	    private double price;
+	    private int quantity;
+
+	    public Product(String name, double price, int quantity) {
+	        this.name = name;
+	        this.price = price;
+	        this.quantity = quantity;
+	    }
+
+	    public String getName() {
+	        return name;
+	    }
+
+	    public double getTotalPrice() {
+	        return price * quantity;
+	    }
+
+	    public int getQuantity() {
+	        return quantity;
+	    }
+
+	    public void displayProduct() {
+	        System.out.println(name + " - K" + price + " each");
+	    }
+
+	    public void displayCartItem() {
+	        System.out.println(name + " - K" + price + " x " + quantity + " = K" + getTotalPrice());
+	    }
+	}
+
+	// ================== SHOPPING CART CLASS ==================
+	class ShoppingCart {
+	    private static ArrayList<Product> products = new ArrayList<>();
+	    private ArrayList<Product> cart = new ArrayList<>();
+	    private Scanner scanner = new Scanner(System.in);
+
+	 // Adding predefined products
+	    static {
+	        products.add(new Product("Laptop", 7500, 1));
+	        products.add(new Product("Mouse", 50, 1));
+	        products.add(new Product("Keyboard", 70, 1));
+	        products.add(new Product("Power cable", 200, 1));
+	        products.add(new Product("Headphones", 350, 1));
+	        products.add(new Product("Type B cable", 100, 1));
+	        products.add(new Product("Type C cable", 200, 1));
+	        products.add(new Product("HDD 500gb", 350, 1));
+	        products.add(new Product("SSD 1TB", 1700, 1));
+	        products.add(new Product("USB 256gb", 300, 1));
+	        products.add(new Product("Controller Xbox one", 800, 1));
+	    }
+
+	    public void run() {
+	        int choice;
+	        do {
+	            System.out.println("\n===== WELCOME CUSTOMER =====");
+	            System.out.println("1. View Products");
+	            System.out.println("2. Add Product to Cart");
+	            System.out.println("3. Remove Product from Cart");
+	            System.out.println("4. View Cart & Total");
+	            System.out.println("0. Go Back to Main Menu");
+	            System.out.print("Enter choice: ");
+	            choice = scanner.nextInt();
+	            scanner.nextLine(); // Consume newline
+
+	            switch (choice) {
+	                case 1: viewProducts(); break;
+	                case 2: addProductsLoop(); break;
+	                case 3: removeProduct(); break;
+	                case 4: displayCart(); break;
+	                case 0: System.out.println("Returning to Main Menu..."); break;
+	                default: System.out.println("Invalid choice! Try again.");
+	            }
+	        } while (choice != 0);
+	    }
+
+	    private void viewProducts() {
+	        System.out.println("\n===== AVAILABLE PRODUCTS =====");
+	        for (Product p : products) {
+	            p.displayProduct();
+	        }
+	    }
+
+	    private void addProductsLoop() {
+	        int option;
+	        do {
+	            addProductToCart();
+	            System.out.println("Press 1 to add another product, or 0 to return to the cart menu.");
+	            option = scanner.nextInt();
+	            scanner.nextLine(); // Consume newline
+	        } while (option != 0);
+	    }
+
+	    private void addProductToCart() {
+	        System.out.print("Enter product name to add: ");
+	        String name = scanner.nextLine();
+	        boolean found = false;
+
+	        for (Product p : products) {
+	            if (p.getName().equalsIgnoreCase(name)) {
+	                System.out.print("Enter quantity: ");
+	                int quantity = scanner.nextInt();
+	                scanner.nextLine(); // Consume newline
+
+	                cart.add(new Product(p.getName(), p.getTotalPrice() / p.getQuantity(), quantity));
+	                System.out.println(quantity + " " + name + "(s) added to cart.");
+	                found = true;
+	                break;
+	            }
+	        }
+
+	        if (!found) System.out.println("Product not found.");
+	    }
+
+	    private void removeProduct() {
+	        System.out.print("Enter product name to remove: ");
+	        String name = scanner.nextLine();
+	        boolean found = false;
+
+	        for (int i = 0; i < cart.size(); i++) {
+	            if (cart.get(i).getName().equalsIgnoreCase(name)) {
+	                cart.remove(i);
+	                System.out.println(name + " removed from cart.");
+	                found = true;
+	                break;
+	            }
+	        }
+
+	        if (!found) System.out.println("Product not found in cart.");
+	    }
+
+	    private void displayCart() {
+	        if (cart.isEmpty()) {
+	            System.out.println("Your cart is empty.");
+	            return;
+	        }
+
+	        System.out.println("\n===== YOUR CART =====");
+	        double total = 0;
+	        for (Product p : cart) {
+	            p.displayCartItem();
+	            total += p.getTotalPrice();
+	        }
+	        System.out.println("Total Bill: K" + total);
+	    }
+	}
+
+	// ================== SHOPPING CART SYSTEM ==================
+	class ShoppingCartSystem {
+	    public static void run() {
+	        ShoppingCart cart = new ShoppingCart();
+	        cart.run();
+	    }
+	}
